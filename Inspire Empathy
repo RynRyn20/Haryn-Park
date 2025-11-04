@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspire Empathy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9fcf9;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #a8e6cf, #9dd8b8);
+      color: #1b3d2f;
+      padding: 50px 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    nav {
+      background: #80cfa9;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #003d26;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      color: #3a7d44;
+    }
+
+    footer {
+      background: #80cfa9;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+    }
+
+    button {
+      background: #3a7d44;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #4eb165;
+    }
+
+    /* Booking Box */
+    .booking-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 5px solid #80cfa9;
+    }
+
+    .booking-box label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 600;
+      color: #3a7d44;
+    }
+
+    .booking-box input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cde8d7;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .price-display {
+      background: #e7f6ed;
+      border: 1px solid #80cfa9;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 5px;
+      font-weight: 600;
+      color: #2b6b3a;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Inspire Empathy</h1>
+    <p>Building kindness through understanding 💚</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#stories">Stories</a>
+    <a href="#join">Join</a>
+    <a href="#booking">Booking</a>
+  </nav>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      *Inspire Empathy* is a space to share stories, ideas, and projects that help people connect and understand one another.  
+      Our goal is simple — make compassion contagious. 🌍
+    </p>
+  </section>
+
+  <section id="stories">
+    <h2>Stories</h2>
+    <p>
+      From small acts of kindness to life-changing experiences, every story can spark empathy.  
+      <button onclick="alert('Story submission coming soon!')">Share Your Story</button>
+    </p>
+  </section>
+
+  <section id="join">
+    <h2>Join Us</h2>
+    <p>
+      Want to get involved? Sign up for our newsletter or volunteer to host empathy events in your community.  
+      Together, we can create a world that listens more and judges less. 💫
+    </p>
+  </section>
+
+  <section id="booking">
+    <h2>Book an Experience 🌿</h2>
+    <div class="booking-box">
+      <label for="people">Number of People:</label>
+      <input type="number" id="people" min="1" max="20" value="1">
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date">
+
+      <label for="time">Time:</label>
+      <select id="time">
+        <option value="">Select a time</option>
+        <option>10:00 AM</option>
+        <option>1:00 PM</option>
+        <option>4:00 PM</option>
+        <option>7:00 PM</option>
+      </select>
+
+      <div class="price-display" id="priceBox">$29.99 per person</div>
+
+      <button onclick="confirmBooking()">Book Now</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Inspire Empathy | Made with 💚 by Melon</p>
+  </footer>
+
+  <script>
+    const peopleInput = document.getElementById('people');
+    const priceBox = document.getElementById('priceBox');
+
+    peopleInput.addEventListener('input', updatePrice);
+
+    function updatePrice() {
+      const people = parseInt(peopleInput.value) || 1;
+      let priceText = '';
+
+      if (people === 1 || people === 2) {
+        priceText = `$${(29.99 * people).toFixed(2)} total ($29.99 per person)`;
+      } else if (people >= 3 && people <= 7) {
+        priceText = `$49.99 total for ${people} people`;
+      } else {
+        priceText = `Group bookings (8+) — contact us for custom pricing 💬`;
+      }
+
+      priceBox.textContent = priceText;
+    }
+
+    function confirmBooking() {
+      const people = peopleInput.value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      if (!date || !time) {
+        alert('Please select a date and time before booking.');
+        return;
+      }
+
+      alert(`Booking confirmed for ${people} person(s) on ${date} at ${time}. 🌿`);
+    }
+  </script>
+</body>
+</html>
